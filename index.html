@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f7d6b">
 <title>CDI宿題シート</title>
 <style>
+/* =====================================================================
+   1. 基本
+   ===================================================================== */
 :root{
   --bg:#f4f1ea; --card:#fff; --ink:#2b2b2b; --sub:#6b6b6b; --line:#d9d4c7;
   --accent:#2f7d6b; --accent-soft:#e3f1ed; --danger:#b3402f;
@@ -15,26 +19,34 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px;
   font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif}
 button,input,textarea{font:inherit;color:inherit}
-.app{max-width:640px;margin:0 auto;padding:16px 14px 110px}
+[hidden]{display:none!important}
 h1{font-size:20px;margin:0}
+.app{max-width:640px;margin:0 auto;padding:16px 14px 110px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 12px}
+.sub{color:var(--sub);font-size:13px;margin:0 0 14px}
+.lbl{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+.text{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font-size:var(--input-fs);line-height:var(--input-lh);font-family:inherit}
+.text:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+textarea.text{resize:vertical;min-height:58px;padding:8px 10px}
+.warn{background:#fff3cd;border:1px solid #e6d28a;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.emptystate{text-align:center;color:var(--sub);padding:34px 10px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
+
+/* ボタン */
+.btn{flex:1;padding:13px 10px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn:active{transform:translateY(1px)}
 .helpbtn{border:2px solid var(--accent);background:#fff;color:var(--accent);font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .helpbtn:hover{background:var(--accent-soft)}
-#helpDlg h2{margin-bottom:10px}
-#helpDlg h3{font-size:17px;margin:18px 0 4px;padding-left:10px;border-left:5px solid var(--accent)}
-#helpDlg p,#helpDlg li{font-size:16px;line-height:1.7;margin:4px 0}
-#helpDlg ol,#helpDlg ul{margin:4px 0;padding-left:1.4em}
-#helpDlg .tip{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:8px 0}
-.sub{color:var(--sub);font-size:13px;margin:0 0 14px}
+.linkbtn{border:none;background:none;color:var(--accent);text-decoration:underline;font-size:15px;padding:8px 0;cursor:pointer}
 
-.profile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-end;margin-bottom:12px}
-.profile{flex-wrap:wrap}
+/* =====================================================================
+   2. 実施者・こどもの名前
+   ===================================================================== */
+.profile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;
+  display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:12px}
 .profile .grow{flex:1;min-width:0}
 .profile .otherrow{flex-basis:100%}
-[hidden]{display:none!important}
-.profile label.lbl,.lbl{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
-.text{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:var(--input-fs);line-height:var(--input-lh);font-family:inherit}
-.text:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 .seg{display:inline-flex;gap:6px}
 .seg label{position:relative}
 .seg input{position:absolute;opacity:0;pointer-events:none}
@@ -42,6 +54,9 @@ h1{font-size:20px;margin:0}
 .seg input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
 .seg input:focus-visible+span{outline:3px solid #9fd3c6}
 
+/* =====================================================================
+   3. 日ごとのカード
+   ===================================================================== */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .datebtn{position:relative;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:2px solid var(--accent);border-radius:10px;background:var(--accent-soft);font-weight:700;font-size:18px;color:#1f5a4d;cursor:pointer;min-width:132px;justify-content:center}
@@ -53,19 +68,21 @@ h1{font-size:20px;margin:0}
 .check input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
 .check input:checked+span::before{content:"✓ "}
 .check input:focus-visible+span{outline:3px solid #9fd3c6}
-.del{border:none;background:none;font-size:12px;padding:2px 4px;cursor:pointer;color:var(--sub);border-radius:8px;text-decoration:underline}
-.del:hover{background:#f3e3df;color:var(--danger)}
-.cal{border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
-.cal:hover{background:var(--accent-soft)}
-.calrow{text-align:right;margin-top:6px}
 .fl{font-size:12px;color:var(--sub);margin:6px 0 3px;display:flex;justify-content:space-between;align-items:center}
 .acts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.del{border:none;background:none;font-size:12px;padding:2px 4px;cursor:pointer;color:var(--sub);border-radius:8px;text-decoration:underline}
+.del:hover{background:#f3e3df;color:var(--danger)}
+.calrow{text-align:right;margin-top:6px}
+.cal{border:1px solid var(--accent);background:#fff;color:var(--accent);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;cursor:pointer}
+.cal:hover{background:var(--accent-soft)}
 
+/* 活動欄（入力＋候補プルダウン） */
 .combo{position:relative;display:flex;min-width:0}
 .combo input{flex:1;min-width:0;width:100%;padding:8px 6px 8px 8px;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;background:#fff;font-size:var(--input-fs);line-height:var(--input-lh);font-family:inherit;touch-action:manipulation}
 .combo input:focus{outline:2px solid var(--accent);border-color:var(--accent);z-index:1}
 .combo .arrow{flex:none;width:28px;border:1px solid var(--line);border-radius:0 10px 10px 0;background:#f8f6f1;cursor:pointer;font-size:11px;color:var(--sub);padding:0}
 .combo .arrow:hover{background:var(--accent-soft)}
+.combo[data-i="2"] .panel{left:auto;right:0}
 .panel{position:absolute;left:0;width:210px;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.14);max-height:240px;overflow:auto}
 .opt{display:flex;align-items:center;border-bottom:1px solid #f0ece2}
 .opt:last-child{border-bottom:none}
@@ -75,18 +92,14 @@ h1{font-size:20px;margin:0}
 .opt .rm:hover{color:var(--danger)}
 .panel .empty{padding:12px;color:var(--sub);font-size:14px}
 .panel .hint{padding:8px 12px;color:var(--sub);font-size:12px;background:#faf8f3;border-top:1px solid #f0ece2}
-.combo[data-i="2"] .panel{left:auto;right:0}
-textarea.text{resize:vertical;min-height:58px;padding:8px 10px}
 
-.emptystate{text-align:center;color:var(--sub);padding:34px 10px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
-
+/* 画面下のボタン */
 .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(244,241,234,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:30}
 .bar .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
-.btn{flex:1;padding:13px 10px;border-radius:12px;border:2px solid var(--accent);background:var(--accent);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
-.btn.ghost{background:#fff;color:var(--accent)}
-.btn:active{transform:translateY(1px)}
-.warn{background:#fff3cd;border:1px solid #e6d28a;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
 
+/* =====================================================================
+   4. ダイアログ（印刷・使い方）
+   ===================================================================== */
 dialog{border:none;border-radius:16px;padding:18px;width:min(92vw,420px);max-height:92vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(0,0,0,.4)}
 dialog h2{font-size:18px;margin:0 0 4px}
@@ -94,46 +107,75 @@ dialog .row{display:flex;gap:8px;align-items:center;margin:12px 0}
 dialog .row .text{flex:1;min-width:0;padding:10px 8px;font-size:15px}
 dialog .acts{display:flex;gap:10px;margin-top:16px}
 .dnote{font-size:17px;line-height:1.6;color:var(--ink);margin:8px 0 0}
+#helpDlg h2{margin-bottom:10px}
+#helpDlg h3{font-size:17px;margin:18px 0 4px;padding-left:10px;border-left:5px solid var(--accent)}
+#helpDlg p,#helpDlg li{font-size:16px;line-height:1.7;margin:4px 0}
+#helpDlg ol,#helpDlg ul{margin:4px 0;padding-left:1.4em}
+#helpDlg .tip{background:var(--accent-soft);border-radius:10px;padding:8px 12px;margin:8px 0}
 
-/* ===== 印刷用シート =====
-   寸法は、シートの幅を100とする「cqw」で指定する（186mm幅で設計）。
-   端末や印刷方法ごとに余白・倍率が違っても、全体が同じ比率で拡大・縮小され、崩れない。 */
+/* =====================================================================
+   5. 印刷用シート
+   寸法はすべて「シート幅の1% = --u」を単位とする（186mm幅で設計）。
+   --u は通常 1cqw（コンテナ幅の1%）。端末や印刷方法で余白・倍率が違っても、
+   全体が同じ比率で拡大縮小され、崩れない。
+   cqw に未対応の古いブラウザでは、186mm の1% = 1.86mm に置き換える。
+   ===================================================================== */
 #printArea{display:none}
-.ppage{container-type:inline-size;font-family:"Meiryo","メイリオ","Hiragino Sans","Yu Gothic",sans-serif;color:#000}
-.ptitle{text-align:center;font-weight:700;font-size:2.845cqw;margin:1.075cqw 0 4.3cqw}
-.pmeta{display:flex;flex-wrap:wrap;gap:1.61cqw 4.3cqw;align-items:baseline;font-size:2.086cqw;margin-bottom:3.226cqw}
+.ppage{--u:1cqw;container-type:inline-size;font-family:"Meiryo","メイリオ","Hiragino Sans","Yu Gothic",sans-serif;color:#000}
+@supports not (width:1cqw){.ppage{--u:1.86mm}}
+
+.ptitle{text-align:center;font-weight:700;font-size:calc(var(--u)*2.845);margin:calc(var(--u)*1.075) 0 calc(var(--u)*4.3)}
+.pmeta{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.61) calc(var(--u)*4.3);align-items:baseline;font-size:calc(var(--u)*2.086);margin-bottom:calc(var(--u)*3.226)}
 .pmeta>span,.circ,.plain{white-space:nowrap}
-.circ{display:inline-block;border:0.22cqw solid #000;border-radius:50%;width:1.7em;height:1.7em;line-height:1.6em;text-align:center}
+.circ{display:inline-block;border:calc(var(--u)*.22) solid #000;border-radius:50%;width:1.7em;height:1.7em;line-height:1.6em;text-align:center}
 .plain{display:inline-block;width:1.7em;text-align:center}
-.circ.wide,.plain.wide{width:auto;height:auto;padding:0 1.18cqw}
+.circ.wide,.plain.wide{width:auto;height:auto;padding:0 calc(var(--u)*1.18)}
 .circ.wide{border-radius:1em}
-.oname{word-break:break-all;overflow-wrap:anywhere}
-.pname{display:inline-block;min-width:19.35cqw;border-bottom:0.15cqw solid #000;padding:0 1.075cqw;text-align:center}
-.ptable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.992cqw}
-.ptable th,.ptable td{border:0.2cqw solid #000;vertical-align:top;padding:0.806cqw 1.075cqw}
-.ptable thead th{text-align:center;vertical-align:middle;font-weight:700;padding:1.613cqw 1.075cqw}
-.ptable th.yn{padding:0.54cqw 0;font-size:1.707cqw;white-space:nowrap}
-.ptable td.yn{text-align:center;font-size:3.035cqw;vertical-align:middle}
-.maru{display:inline-block;box-sizing:border-box;width:2.957cqw;height:2.957cqw;border:0.215cqw solid #000;border-radius:50%;vertical-align:middle}
+.pname{display:inline-block;min-width:calc(var(--u)*19.35);border-bottom:calc(var(--u)*.15) solid #000;padding:0 calc(var(--u)*1.075);text-align:center}
+
+.ptable{width:100%;border-collapse:collapse;table-layout:fixed;font-size:calc(var(--u)*1.992)}
+.ptable th,.ptable td{border:calc(var(--u)*.2) solid #000;vertical-align:top;padding:calc(var(--u)*.806) calc(var(--u)*1.075)}
+.ptable thead th{text-align:center;vertical-align:middle;font-weight:700;padding:calc(var(--u)*1.613) calc(var(--u)*1.075)}
+.ptable th.yn{padding:calc(var(--u)*.54) 0;font-size:calc(var(--u)*1.707);white-space:nowrap}
+.ptable td.yn{text-align:center;font-size:calc(var(--u)*3.035);vertical-align:middle}
+.ptable td.d{font-weight:700;font-size:calc(var(--u)*2.086);padding-left:calc(var(--u)*.806);padding-right:calc(var(--u)*.54)}
 .ptable .c-date{width:14%}
 .ptable .c-yn{width:6.48%}
 .ptable .c-act{width:30%}
 .ptable .c-note{width:43.04%}
-.ptable td.d{font-weight:700;font-size:2.086cqw;padding-left:0.806cqw;padding-right:0.54cqw}
-.cellbox{height:12.9cqw;overflow:hidden}
+.maru{display:inline-block;width:calc(var(--u)*2.957);height:calc(var(--u)*2.957);border:calc(var(--u)*.215) solid #000;border-radius:50%;vertical-align:middle}
+.cellbox{height:calc(var(--u)*12.9);overflow:hidden}
 .cellbox ul{margin:0;padding:0;list-style:none}
-.cellbox li{margin-bottom:0.54cqw}
+.cellbox li{margin-bottom:calc(var(--u)*.54)}
 .cellbox li::before{content:"・"}
 .cellbox .nl{white-space:pre-wrap;word-break:break-all;line-height:1.4}
+
+/* 寸法の計測中（画面外に置く）は、プレビュー用の装飾を外す */
+#printArea.measuring .ppage{padding:0!important;margin:0!important;max-width:none!important;box-shadow:none!important}
+
+/* =====================================================================
+   6. 印刷プレビュー（印刷画面が開かない環境でも、シートを画面で確認できる）
+   ===================================================================== */
+#pvbar{display:none}
+@media screen{
+  body.previewing{background:#e9e6df}
+  body.previewing .app,body.previewing .bar{display:none}
+  body.previewing #printArea{display:block;padding:64px 8px 24px}
+  body.previewing .ppage{max-width:760px;margin:0 auto 14px;padding:4vw;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+  body.previewing #pvbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:40;gap:10px;align-items:center;
+    padding:8px 12px;background:rgba(244,241,234,.97);border-bottom:1px solid var(--line)}
+  #pvbar .btn{flex:none;padding:9px 16px;font-size:15px}
+  #pvbar .pvtitle{flex:1;font-size:13px;color:var(--sub);line-height:1.3}
+}
 
 @media print{
   @page{size:A4 portrait;margin:12mm}
   html,body{background:#fff}
-  .app,.bar,dialog{display:none!important}
+  .app,.bar,dialog,#pvbar{display:none!important}
   #printArea{display:block}
-  .ppage{page-break-after:always;break-after:page}
-  .ppage:last-child{page-break-after:auto;break-after:auto}
-  .ptable tr{page-break-inside:avoid}
+  .ppage{break-after:page;page-break-after:always}
+  .ppage:last-child{break-after:auto;page-break-after:auto}
+  .ptable tr{break-inside:avoid;page-break-inside:avoid}
 }
 </style>
 </head>
@@ -150,7 +192,7 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
   <section class="profile">
     <div>
       <span class="lbl">実施者</span>
-      <div class="seg" id="parentSeg">
+      <div class="seg">
         <label><input type="radio" name="parent" value="母"><span>母</span></label>
         <label><input type="radio" name="parent" value="父"><span>父</span></label>
         <label><input type="radio" name="parent" value="他"><span>その他</span></label>
@@ -170,8 +212,8 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
 </div>
 
 <div class="bar"><div class="in">
-  <button class="btn ghost" id="addBtn">＋ 日を追加</button>
-  <button class="btn" id="printBtn">🖨 印刷・PDF</button>
+  <button type="button" class="btn ghost" id="addBtn">＋ 日を追加</button>
+  <button type="button" class="btn" id="printBtn">🖨 印刷・PDF</button>
 </div></div>
 
 <dialog id="printDlg">
@@ -192,9 +234,10 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
     ③ 右の青いボタンを押して、保存先を選びます。</p>
   <p class="dnote"><b>印刷するとき</b><br>プリンターを選んで、青い印刷ボタンを押します。</p>
   <div class="acts">
-    <button class="btn ghost" id="pCancel">閉じる</button>
-    <button class="btn" id="pGo">この期間で印刷</button>
+    <button type="button" class="btn ghost" id="pCancel">閉じる</button>
+    <button type="button" class="btn" id="pGo">この期間で印刷</button>
   </div>
+  <p class="dnote" style="text-align:center"><button type="button" class="linkbtn" id="pPreview">印刷画面が開かないとき：プレビューを表示</button></p>
 </dialog>
 
 <dialog id="helpDlg">
@@ -225,6 +268,7 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
     <li><b>iPhone</b>：右上の共有マーク（□に↑）を押して、「PDFを作成」を選びます。出てきた画面の右下の共有マークから、「ファイルに保存」などを選びます。</li>
     <li><b>Android</b>：画面の上にあるプリンター名の右の「▼」を押して、「PDF形式で保存」を選びます。右の青いボタンを押して、保存先を選びます。</li>
     <li><b>プリンターで印刷する</b>：プリンターを選んで、青い印刷ボタンを押します。</li>
+    <li><b>印刷画面が開かないとき</b>：「印刷・PDF」の画面にある「プレビューを表示」を押すと、印刷されるシートが画面に出ます。そこにある「印刷」ボタンを押すか、ブラウザ（SafariやChrome）のメニューから印刷・共有してください。LINEやメールの中のブラウザでは、印刷が使えないことがあります。</li>
   </ol>
 
   <h3>5. Googleカレンダーに入れる</h3>
@@ -241,258 +285,357 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
     <li>別のスマホやパソコンには、記録は引き継がれません。</li>
   </ul>
 
-  <div class="acts"><button class="btn" id="helpClose">閉じる</button></div>
+  <div class="acts"><button type="button" class="btn" id="helpClose">閉じる</button></div>
 </dialog>
 
+<div id="pvbar">
+  <button type="button" class="btn ghost" id="pvBack">← 戻る</button>
+  <span class="pvtitle">印刷プレビュー<br>この内容が印刷されます</span>
+  <button type="button" class="btn" id="pvPrint">🖨 印刷</button>
+</div>
 <div id="printArea"></div>
 
 <script>
-(function(){
+(() => {
 'use strict';
-const KEY='pcitCdiHomework.v1';
-const WD=['日','月','火','水','木','金','土'];
-const DEFAULT_PLAYS=['レゴデュプロ','お絵かき','ぬりえ','トミカ','プラレール','レゴブロック'];
-const $=s=>document.querySelector(s);
 
-/* ---------- データ ---------- */
-function blank(){return {parent:'母',other:'',child:'',plays:DEFAULT_PLAYS.slice(),rows:[]};}
-function load(){
-  try{
-    const s=JSON.parse(localStorage.getItem(KEY));
-    if(s&&Array.isArray(s.rows)){
-      const d=Object.assign(blank(),s);
-      if(!Array.isArray(d.plays))d.plays=DEFAULT_PLAYS.slice();
-      return d;
+/* =====================================================================
+   共通
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const WEEKDAYS = ['日','月','火','水','木','金','土'];
+const pad = n => String(n).padStart(2, '0');
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,
+  c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* 日付は「YYYY-MM-DD」の文字列で持つ */
+const Dates = {
+  toKey: d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()),
+  parse(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  },
+  addDays: (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n),
+  label(s) {
+    const d = Dates.parse(s);
+    return d ? (d.getMonth() + 1) + '/' + d.getDate() + '(' + WEEKDAYS[d.getDay()] + ')' : '';
+  },
+  compact: d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate())
+};
+
+function openDialog(dlg) {
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function closeDialog(dlg) {
+  if (dlg.close) dlg.close(); else dlg.removeAttribute('open');
+}
+
+/* =====================================================================
+   データ（localStorage）
+   保存形式は従来と同じ。読み込み時に検証して整形する
+   （壊れた行が1つあっても、画面や印刷が止まらないようにする）。
+   ===================================================================== */
+const KEY = 'pcitCdiHomework.v1';
+const DEFAULT_PLAYS = ['レゴデュプロ','お絵かき','ぬりえ','トミカ','プラレール','レゴブロック'];
+const str = v => (typeof v === 'string' ? v : '');
+
+const newRow = date => ({id: uid(), date, done: false, acts: ['', '', ''], note: ''});
+
+function sanitize(raw) {
+  const d = {parent: '母', other: '', child: '', plays: DEFAULT_PLAYS.slice(), rows: []};
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.rows)) return d;
+  if (['母','父','他'].includes(raw.parent)) d.parent = raw.parent;
+  d.other = str(raw.other);
+  d.child = str(raw.child);
+  if (Array.isArray(raw.plays)) d.plays = raw.plays.map(str).map(s => s.trim()).filter(Boolean);
+  const seen = new Set();
+  d.rows = raw.rows.filter(r => r && typeof r === 'object').map(r => {
+    let id = str(r.id);
+    if (!id || seen.has(id)) id = uid();
+    seen.add(id);
+    const acts = Array.isArray(r.acts) ? r.acts : [];
+    return {
+      id,
+      date: Dates.parse(r.date) ? r.date : '',
+      done: !!r.done,
+      acts: [0, 1, 2].map(i => str(acts[i])),
+      note: str(r.note)
+    };
+  });
+  return d;
+}
+
+const Store = {
+  data: null,
+  load() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* 初回・破損時は空で始める */ }
+    this.data = sanitize(raw);
+  },
+  printRange: null,        // 印刷ダイアログで選んだ期間。記録を編集したら破棄する（既定の期間に戻る）
+  save() {
+    this.printRange = null;
+    try {
+      localStorage.setItem(KEY, JSON.stringify(this.data));
+    } catch (e) {
+      $('#warn').innerHTML = '<div class="warn">⚠ この端末では保存ができません（プライベートブラウズ中など）。閉じると記録が消えます。</div>';
     }
-  }catch(e){}
-  return blank();
-}
-let S=load();
-function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(S));}
-  catch(e){$('#warn').innerHTML='<div class="warn">⚠ この端末では保存ができません（プライベートブラウズ中など）。閉じると記録が消えます。</div>';}
-}
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
-function parse(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;}
-function fmt(s){const d=parse(s);return d?(d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')':'';}
-function sortRows(){S.rows.sort((a,b)=>(a.date||'').localeCompare(b.date||''));}
-function rowById(id){return S.rows.find(r=>r.id===id);}
-
-/* ---------- 画面の描画 ---------- */
-function render(){
-  sortRows();
-  const list=$('#list');
-  if(!S.rows.length){
-    list.innerHTML='<div class="emptystate">まだ記録がありません。<br>下の「＋ 日を追加」を押して、特別な時間を記録しましょう。</div>';
-    return;
+  },
+  sortRows() { this.data.rows.sort((a, b) => a.date.localeCompare(b.date)); },
+  row: id => Store.data.rows.find(r => r.id === id),
+  /* 日付のある記録（日付順） */
+  datedRows() { this.sortRows(); return this.data.rows.filter(r => r.date); },
+  learnPlay(v) {
+    v = (v || '').trim();
+    if (v && !this.data.plays.includes(v)) { this.data.plays.unshift(v); this.save(); }
   }
-  list.innerHTML=S.rows.map(r=>{
-    const acts=[0,1,2].map(i=>`
-      <div class="combo" data-i="${i}">
-        <input type="text" class="act" autocomplete="off" placeholder="活動${i+1}" value="${esc(r.acts[i])}">
-        <button type="button" class="arrow" aria-label="代表的な遊びから選ぶ">▼</button>
-      </div>`).join('');
-    return `
-    <div class="card" data-id="${r.id}">
-      <div class="top">
-        <label class="datebtn"><span class="dtext">${esc(fmt(r.date)||'日付を選ぶ')}</span><input type="date" class="date" value="${esc(r.date)}"></label>
-        <label class="check"><input type="checkbox" class="done"${r.done?' checked':''}><span>特別な時間をした</span></label>
-      </div>
-      <div class="fl"><span>活動内容（3つまで）</span></div>
-      <div class="acts3">${acts}</div>
-      <div class="fl"><span>特別な時間での問題や疑問</span><button type="button" class="del">この日を削除</button></div>
-      <textarea class="text note" placeholder="困ったこと・聞きたいことなど">${esc(r.note)}</textarea>
-      <div class="calrow"><button type="button" class="cal">📅 カレンダーに追加</button></div>
-    </div>`;
-  }).join('');
+};
+Store.load();
+const S = () => Store.data;
+
+/* =====================================================================
+   画面（日ごとのカード）
+   ===================================================================== */
+const list = $('#list');
+
+function cardHtml(r) {
+  const acts = [0, 1, 2].map(i => `
+    <div class="combo" data-i="${i}">
+      <input type="text" class="act" autocomplete="off" placeholder="活動${i + 1}" value="${esc(r.acts[i])}">
+      <button type="button" class="arrow" aria-label="代表的な遊びから選ぶ">▼</button>
+    </div>`).join('');
+  return `
+  <div class="card" data-id="${esc(r.id)}">
+    <div class="top">
+      <label class="datebtn"><span class="dtext">${esc(Dates.label(r.date) || '日付を選ぶ')}</span><input type="date" class="date" value="${esc(r.date)}"></label>
+      <label class="check"><input type="checkbox" class="done"${r.done ? ' checked' : ''}><span>特別な時間をした</span></label>
+    </div>
+    <div class="fl"><span>活動内容（3つまで）</span></div>
+    <div class="acts3">${acts}</div>
+    <div class="fl"><span>特別な時間での問題や疑問</span><button type="button" class="del">この日を削除</button></div>
+    <textarea class="text note" placeholder="困ったこと・聞きたいことなど">${esc(r.note)}</textarea>
+    <div class="calrow"><button type="button" class="cal">📅 カレンダーに追加</button></div>
+  </div>`;
 }
 
-/* ---------- 代表的な遊びのプルダウン ---------- */
-function closePanels(){document.querySelectorAll('.panel').forEach(p=>p.remove());}
-function panelHtml(){
-  if(!S.plays.length)return '<div class="empty">まだ登録がありません。活動を入力すると自動で登録されます。</div>';
-  return S.plays.map((t,i)=>`<div class="opt" data-pi="${i}"><span class="otxt">${esc(t)}</span><button type="button" class="rm" aria-label="候補から削除">×</button></div>`).join('')
-    +'<div class="hint">× で候補から消せます（記録は消えません）</div>';
+function render() {
+  Store.sortRows();
+  list.innerHTML = S().rows.length
+    ? S().rows.map(cardHtml).join('')
+    : '<div class="emptystate">まだ記録がありません。<br>下の「＋ 日を追加」を押して、特別な時間を記録しましょう。</div>';
 }
-function openPanel(combo){
-  const had=combo.querySelector('.panel');
+
+function scrollToCard(id) {
+  const el = list.querySelector('.card[data-id="' + id + '"]');
+  if (el) el.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+/* ---------- 活動欄の候補プルダウン ---------- */
+function closePanels() { document.querySelectorAll('.panel').forEach(p => p.remove()); }
+
+function panelHtml() {
+  if (!S().plays.length) return '<div class="empty">まだ登録がありません。活動を入力すると自動で登録されます。</div>';
+  return S().plays.map((t, i) =>
+      `<div class="opt" data-pi="${i}"><span class="otxt">${esc(t)}</span><button type="button" class="rm" aria-label="候補から削除">×</button></div>`).join('')
+    + '<div class="hint">× で候補から消せます（記録は消えません）</div>';
+}
+
+function togglePanel(combo) {
+  const wasOpen = !!combo.querySelector('.panel');
   closePanels();
-  if(had)return;
-  const p=document.createElement('div');
-  p.className='panel';
-  p.innerHTML=panelHtml();
+  if (wasOpen) return;
+  const p = document.createElement('div');
+  p.className = 'panel';
+  p.innerHTML = panelHtml();
   combo.appendChild(p);
 }
-function learnPlay(v){
-  v=(v||'').trim();
-  if(v&&!S.plays.includes(v)){S.plays.unshift(v);save();}
+
+/* ---------- Googleカレンダーに追加 ---------- */
+function openCalendar(r) {
+  const start = Dates.parse(r.date);
+  if (!start) { alert('先に日付を選んでください。'); return; }
+  const end = Dates.addDays(start, 1);
+  const acts = r.acts.map(a => a.trim()).filter(Boolean);
+  const title = '特別な時間' + (acts.length ? '（' + acts.join('・') + '）' : '');
+  const note = r.note.trim();
+  const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(title)
+    + '&dates=' + Dates.compact(start) + '/' + Dates.compact(end)
+    + (note ? '&details=' + encodeURIComponent('問題や疑問：' + note) : '');
+  window.open(url, '_blank', 'noopener');
 }
 
 /* ---------- イベント ---------- */
-const list=$('#list');
-let lastActTap=0,lastActEl=null;
+let lastActTap = 0, lastActEl = null;
 
-list.addEventListener('click',e=>{
-  const card=e.target.closest('.card'); if(!card)return;
-  const r=rowById(card.dataset.id); if(!r)return;
+list.addEventListener('click', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const r = Store.row(card.dataset.id); if (!r) return;
+  const t = e.target;
 
-  if(e.target.closest('.datebtn')){
-    const inp=card.querySelector('.date');
-    if(e.target!==inp){try{inp.showPicker&&inp.showPicker();}catch(_){}}
+  if (t.closest('.datebtn')) {
+    const inp = card.querySelector('.date');
+    if (t !== inp) { try { inp.showPicker && inp.showPicker(); } catch (_) { /* 非対応は無視 */ } }
     return;
   }
-  if(e.target.closest('.cal')){
-    const start=parse(r.date);
-    if(!start){alert('先に日付を選んでください。');return;}
-    const end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+1);
-    const compact=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
-    const acts=r.acts.map(a=>a.trim()).filter(Boolean);
-    const title='特別な時間'+(acts.length?'（'+acts.join('・')+'）':'');
-    const note=(r.note||'').trim();
-    const url='https://calendar.google.com/calendar/render?action=TEMPLATE'
-      +'&text='+encodeURIComponent(title)
-      +'&dates='+compact(start)+'/'+compact(end)
-      +(note?'&details='+encodeURIComponent('問題や疑問：'+note):'');
-    window.open(url,'_blank','noopener');
-    return;
-  }
-  if(e.target.closest('.del')){
-    if(confirm((fmt(r.date)||'この日')+' の記録を削除しますか？')){
-      S.rows=S.rows.filter(x=>x.id!==r.id);save();render();
+  if (t.closest('.cal')) { openCalendar(r); return; }
+  if (t.closest('.del')) {
+    if (confirm((Dates.label(r.date) || 'この日') + ' の記録を削除しますか？')) {
+      S().rows = S().rows.filter(x => x.id !== r.id);
+      Store.save(); render();
     }
     return;
   }
-  const combo=e.target.closest('.combo');
-  if(combo){
-    if(e.target.classList.contains('act')){
-      // 入力欄のダブルタップでも候補を開く
-      const now=Date.now();
-      if(now-lastActTap<400&&lastActEl===e.target){openPanel(combo);lastActTap=0;}
-      else{lastActTap=now;lastActEl=e.target;}
-      return;
-    }
-    if(e.target.closest('.arrow')){openPanel(combo);return;}
-    const opt=e.target.closest('.opt');
-    if(opt){
-      const idx=+opt.dataset.pi;
-      if(e.target.closest('.rm')){
-        S.plays.splice(idx,1);save();
-        combo.querySelector('.panel').innerHTML=panelHtml();
-      }else{
-        const v=S.plays[idx];
-        const i=+combo.dataset.i;
-        combo.querySelector('.act').value=v;
-        r.acts[i]=v;save();closePanels();
-      }
-    }
-  }
-});
-document.addEventListener('click',e=>{if(!e.target.closest('.combo'))closePanels();});
 
-list.addEventListener('input',e=>{
-  const card=e.target.closest('.card'); if(!card)return;
-  const r=rowById(card.dataset.id); if(!r)return;
-  if(e.target.classList.contains('note')){r.note=e.target.value;save();}
-  else if(e.target.classList.contains('act')){
-    r.acts[+e.target.closest('.combo').dataset.i]=e.target.value;save();
+  const combo = t.closest('.combo'); if (!combo) return;
+  if (t.classList.contains('act')) {            // 入力欄のダブルタップでも候補を開く
+    const now = Date.now();
+    if (now - lastActTap < 400 && lastActEl === t) { togglePanel(combo); lastActTap = 0; }
+    else { lastActTap = now; lastActEl = t; }
+    return;
+  }
+  if (t.closest('.arrow')) { togglePanel(combo); return; }
+  const opt = t.closest('.opt');
+  if (!opt) return;
+  const idx = +opt.dataset.pi;
+  if (t.closest('.rm')) {
+    S().plays.splice(idx, 1); Store.save();
+    combo.querySelector('.panel').innerHTML = panelHtml();
+  } else {
+    const v = S().plays[idx];
+    combo.querySelector('.act').value = v;
+    r.acts[+combo.dataset.i] = v;
+    Store.save(); closePanels();
   }
 });
-list.addEventListener('change',e=>{
-  const card=e.target.closest('.card'); if(!card)return;
-  const r=rowById(card.dataset.id); if(!r)return;
-  if(e.target.classList.contains('done')){r.done=e.target.checked;save();}
-  else if(e.target.classList.contains('act')){learnPlay(e.target.value);}
-  else if(e.target.classList.contains('date')){
-    r.date=e.target.value;save();render();
-    const el=document.querySelector('.card[data-id="'+r.id+'"]');
-    if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+document.addEventListener('click', e => { if (!e.target.closest('.combo')) closePanels(); });
+
+list.addEventListener('input', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const r = Store.row(card.dataset.id); if (!r) return;
+  if (e.target.classList.contains('note')) { r.note = e.target.value; Store.save(); }
+  else if (e.target.classList.contains('act')) {
+    r.acts[+e.target.closest('.combo').dataset.i] = e.target.value; Store.save();
   }
 });
 
-function showOther(){$('#otherRow').hidden=(S.parent!=='他');}
-document.querySelectorAll('input[name=parent]').forEach(i=>{
-  i.checked=(i.value===S.parent);
-  i.addEventListener('change',()=>{
-    S.parent=i.value;save();showOther();
-    if(S.parent==='他')$('#other').focus();
+list.addEventListener('change', e => {
+  const card = e.target.closest('.card'); if (!card) return;
+  const r = Store.row(card.dataset.id); if (!r) return;
+  const cl = e.target.classList;
+  if (cl.contains('done')) { r.done = e.target.checked; Store.save(); }
+  else if (cl.contains('act')) { Store.learnPlay(e.target.value); }
+  else if (cl.contains('date')) {
+    r.date = e.target.value; Store.save(); render(); scrollToCard(r.id);
+  }
+});
+
+$('#addBtn').addEventListener('click', () => {
+  // 記録がある場合は「最後の日の翌日」、ない場合は今日を初期値にする
+  const dated = Store.datedRows();
+  const d = dated.length ? Dates.addDays(Dates.parse(dated[dated.length - 1].date), 1) : new Date();
+  const r = newRow(Dates.toKey(d));
+  S().rows.push(r); Store.save(); render(); scrollToCard(r.id);
+});
+
+/* ---------- 実施者・こどもの名前 ---------- */
+function showOther() { $('#otherRow').hidden = (S().parent !== '他'); }
+document.querySelectorAll('input[name=parent]').forEach(i => {
+  i.checked = (i.value === S().parent);
+  i.addEventListener('change', () => {
+    S().parent = i.value; Store.save(); showOther();
+    if (S().parent === '他') $('#other').focus();
   });
 });
-$('#other').value=S.other||'';
-$('#other').addEventListener('input',e=>{S.other=e.target.value;save();});
+$('#other').value = S().other;
+$('#other').addEventListener('input', e => { S().other = e.target.value; Store.save(); });
+$('#child').value = S().child;
+$('#child').addEventListener('input', e => { S().child = e.target.value; Store.save(); });
 showOther();
-$('#child').value=S.child||'';
-$('#child').addEventListener('input',e=>{S.child=e.target.value;save();});
 
-$('#addBtn').addEventListener('click',()=>{
-  // 記録がある場合は「最後の日の翌日」、ない場合は今日を初期値にする
-  let d=new Date();
-  const dated=S.rows.filter(r=>parse(r.date));
-  if(dated.length){
-    const last=parse(dated[dated.length-1].date);
-    d=new Date(last.getFullYear(),last.getMonth(),last.getDate()+1);
-  }
-  const r={id:uid(),date:ymd(d),done:false,acts:['','',''],note:''};
-  S.rows.push(r);save();render();
-  const el=document.querySelector('.card[data-id="'+r.id+'"]');
-  if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
-});
+/* =====================================================================
+   印刷・PDF
+   ===================================================================== */
+const ROWS_PER_PAGE = 7;
+const MAX_DAYS = 100;                 // 1回に印刷できる日数の上限
+const SHEET_MM = 186;                 // 設計上のシート幅（A4 − 余白12mm×2）
+const PT = 0.18968, MMQ = 0.5376;     // 1pt、1mm を「シート幅の1%」に直した値（186mm = 100）
+const MAX_PAGE_H = 134;               // 1ページの高さの上限（シート幅=100とした値。A4の印字範囲に余裕を持たせた値）
+const unit = n => 'calc(var(--u)*' + n + ')';
 
-/* ---------- 印刷・PDF ---------- */
-function defaultRange(){
-  sortRows();
-  const dated=S.rows.filter(r=>r.date);
-  if(!dated.length)return null;
+/* ---------- 期間 ---------- */
+function defaultRange() {
+  const dated = Store.datedRows();
+  if (!dated.length) return null;
   // 最後の記録の日から7日分（1枚分）。それより前の記録がなければ、最初の記録の日から。
-  const last=parse(dated[dated.length-1].date);
-  const start=ymd(new Date(last.getFullYear(),last.getMonth(),last.getDate()-6));
-  return {from:start>dated[0].date?start:dated[0].date,to:dated[dated.length-1].date};
+  const first = dated[0].date, last = dated[dated.length - 1].date;
+  const start = Dates.toKey(Dates.addDays(Dates.parse(last), -(ROWS_PER_PAGE - 1)));
+  return {from: start > first ? start : first, to: last};
 }
-function currentRange(){
-  const f=$('#pFrom').value,t=$('#pTo').value;
-  if(f||t){
-    const dated=S.rows.filter(r=>r.date);
-    if(!dated.length)return null;
-    return {from:f||dated[0].date,to:t||dated[dated.length-1].date};
-  }
-  return defaultRange();
-}
-function buildPrint(){
-  const range=currentRange();
-  sortRows();
-  // 期間内の毎日を1行ずつ並べる。記録がない日も、日付だけ入れて（チェックなし・空欄で）印刷する
-  const rows=[];
-  if(range){
-    const end=parse(range.to);
-    let d=parse(range.from);
-    for(let n=0;d&&end&&d<=end&&n<100;n++){
-      const key=ymd(d);
-      const hit=S.rows.filter(r=>r.date===key);
-      if(hit.length)rows.push(...hit);
-      else rows.push({date:key,done:false,acts:['','',''],note:''});
-      d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
-    }
-  }
-  const pages=[];
-  const total=Math.max(1,Math.ceil(rows.length/7))*7;
-  const padded=rows.slice();
-  while(padded.length<total)padded.push(null);
-  for(let p=0;p<padded.length;p+=7)pages.push(padded.slice(p,p+7));
 
-  const mark=(v,label,wide)=>`<span class="${S.parent===v?'circ':'plain'}${wide?' wide':''}">${label}</span>`;
+function readRangeInputs() {
+  const dated = Store.datedRows();
+  if (!dated.length) return null;
+  let from = $('#pFrom').value || dated[0].date;
+  let to = $('#pTo').value || dated[dated.length - 1].date;
+  if (from > to) [from, to] = [to, from];
+  return {from, to};
+}
+
+/* 期間内の毎日を1行ずつ並べる。記録がない日も、日付だけ入れて（チェックなし・空欄で）印刷する */
+function sheetRows(range) {
+  const rows = [];
+  if (!range) return rows;
+  const end = Dates.parse(range.to);
+  let d = Dates.parse(range.from);
+  for (let n = 0; d && end && d <= end && n < MAX_DAYS; n++) {
+    const key = Dates.toKey(d);
+    const hit = S().rows.filter(r => r.date === key);
+    if (hit.length) rows.push(...hit); else rows.push(newRow(key));
+    d = Dates.addDays(d, 1);
+  }
+  return rows;
+}
+
+/* ---------- シートのHTML ---------- */
+function metaHtml() {
+  const s = S();
+  const mark = (v, label, wide) => `<span class="${s.parent === v ? 'circ' : 'plain'}${wide ? ' wide' : ''}">${label}</span>`;
   // 「その他」のときは、「その他」とは書かず、書かれた実施者名だけを丸で囲んで印刷する
-  const otherName=(S.other||'').trim();
-  const who=S.parent==='他'
-    ? mark('母','母')+'　'+mark('父','父')+'　<span class="circ wide">'+esc(otherName||'その他')+'</span>'
-    : mark('母','母')+'　'+mark('父','父')+'　'+mark('他','その他',true);
-  const meta=`
+  const who = s.parent === '他'
+    ? mark('母', '母') + '　' + mark('父', '父') + '　<span class="circ wide">' + esc(s.other.trim() || 'その他') + '</span>'
+    : mark('母', '母') + '　' + mark('父', '父') + '　' + mark('他', 'その他', true);
+  return `
     <div class="pmeta">
       <span>実施者　${who}</span>
-      <span>こどもの名前 <span class="pname">${esc(S.child)}</span></span>
+      <span>こどもの名前 <span class="pname">${esc(s.child)}</span></span>
     </div>`;
-  $('#printArea').innerHTML=pages.map(pg=>`
+}
+
+const EMPTY_ROW = '<tr><td class="d"><div class="cellbox"></div></td><td class="yn"></td><td class="yn"></td><td><div class="cellbox"></div></td><td><div class="cellbox"></div></td></tr>';
+
+function rowHtml(r) {
+  if (!r) return EMPTY_ROW;
+  const acts = r.acts.map(a => a.trim()).filter(Boolean);
+  const maru = '<span class="maru"></span>';
+  return `<tr>
+    <td class="d"><div class="cellbox">${esc(Dates.label(r.date))}</div></td>
+    <td class="yn">${r.done ? maru : ''}</td><td class="yn">${(!r.done && !acts.length) ? maru : ''}</td>
+    <td><div class="cellbox fit"><ul>${acts.map(a => '<li>' + esc(a) + '</li>').join('')}</ul></div></td>
+    <td><div class="cellbox fit"><div class="nl">${esc(r.note)}</div></div></td>
+  </tr>`;
+}
+
+function buildSheet() {
+  const rows = sheetRows(Store.printRange || defaultRange());
+  const total = Math.max(1, Math.ceil(rows.length / ROWS_PER_PAGE)) * ROWS_PER_PAGE;
+  const padded = rows.concat(Array(total - rows.length).fill(null));
+  const meta = metaHtml();
+  const pages = [];
+  for (let p = 0; p < padded.length; p += ROWS_PER_PAGE) pages.push(padded.slice(p, p + ROWS_PER_PAGE));
+
+  $('#printArea').innerHTML = pages.map(pg => `
     <section class="ppage">
       <div class="ptitle">CDI宿題シート</div>
       ${meta}
@@ -502,81 +645,105 @@ function buildPrint(){
           <tr><th rowspan="2">日付を記入</th><th colspan="2">特別な時間を実施したか</th><th rowspan="2">活動内容</th><th rowspan="2">特別な時間での問題や疑問</th></tr>
           <tr><th class="yn">はい</th><th class="yn">いいえ</th></tr>
         </thead>
-        <tbody>
-        ${pg.map(r=>{
-          if(!r)return '<tr><td class="d"><div class="cellbox"></div></td><td class="yn"></td><td class="yn"></td><td><div class="cellbox"></div></td><td><div class="cellbox"></div></td></tr>';
-          const acts=r.acts.map(a=>a.trim()).filter(Boolean);
-          return `<tr>
-            <td class="d"><div class="cellbox">${esc(fmt(r.date))}</div></td>
-            <td class="yn">${r.done?'<span class="maru"></span>':''}</td><td class="yn">${(!r.done&&!acts.length)?'<span class="maru"></span>':''}</td>
-            <td><div class="cellbox fit"><ul>${acts.map(a=>'<li>'+esc(a)+'</li>').join('')}</ul></div></td>
-            <td><div class="cellbox fit"><div class="nl">${esc(r.note)}</div></div></td>
-          </tr>`;}).join('')}
-        </tbody>
+        <tbody>${pg.map(rowHtml).join('')}</tbody>
       </table>
     </section>`).join('');
-  fitPrint();
+  fitSheet();
 }
 
-/* 文章が多いときは、枠に収まるまで文字を小さくする（日付は変えない）。
-   寸法はすべて「シート幅=100」のcqw単位なので、印刷の余白や倍率が端末ごとに違っても同じ比率で出力される。
-   そのため、ここで測る幅は何mmでもよい（186mmで測る）。 */
-function fitPrint(){
-  const pa=$('#printArea');
-  const prev=pa.getAttribute('style');
-  pa.style.cssText='display:block;position:absolute;left:-10000px;top:0;width:186mm;visibility:hidden';
-  const PT=0.18968, MMQ=0.5376;   // 1pt、1mm を cqw に直した値（186mm=100cqw）
-  const MAX_H=134;                // 1ページの高さの上限（シート幅を100とした値）。A4の印字範囲に余裕を持たせた値
-  // 見出し（実施者・こどもの名前）は1行に入るよう、入らないときは文字を小さくする
-  pa.querySelectorAll('.pmeta').forEach(m=>{
-    let fs=11;
-    m.style.fontSize=(fs*PT)+'cqw';
-    const wrapped=()=>m.children.length>1&&m.children[1].offsetTop>m.children[0].offsetTop+8;
-    while(wrapped()&&fs>6){fs-=0.5;m.style.fontSize=(fs*PT)+'cqw';}
-  });
-  const over=b=>b.scrollHeight>b.clientHeight+1;
-  const pageH=()=>Math.max(...[...pa.querySelectorAll('.ppage')].map(p=>{const r=p.getBoundingClientRect();return r.height/(r.width/100);}));
-  const layout=h=>{               // h は行の高さ（mm換算）
-    pa.querySelectorAll('.cellbox').forEach(b=>{b.style.height=(h*MMQ)+'cqw';b.style.overflow='hidden';});
-    pa.querySelectorAll('.cellbox.fit').forEach(box=>{
-      let fs=10.5;
-      box.style.fontSize=(fs*PT)+'cqw';
-      while(over(box)&&fs>6){fs-=0.5;box.style.fontSize=(fs*PT)+'cqw';}
-      if(over(box)){box.style.height='auto';box.style.overflow='visible';} // 6ptでも入らない場合は行を広げる
+/* ---------- 文字の大きさ・行の高さの調整 ----------
+   文章が多いときは、枠に収まるまで文字を小さくする（日付は変えない）。
+   寸法はすべて「シート幅=100」の単位なので、印刷の余白や倍率が端末ごとに違っても
+   同じ比率で出力される。そのため、測る幅は何mmでもよい（186mmで測る）。
+   測っている間だけ画面の外に置く。例外が起きても必ず元に戻す
+   （戻らないと、印刷が白紙になる）。 */
+function fitSheet() {
+  const pa = $('#printArea');
+  const prevStyle = pa.getAttribute('style');
+  pa.classList.add('measuring');
+  pa.style.cssText = 'display:block;position:absolute;left:-10000px;top:0;width:' + SHEET_MM + 'mm;visibility:hidden';
+  try {
+    // 見出し（実施者・こどもの名前）は1行に入るよう、入らないときは文字を小さくする
+    pa.querySelectorAll('.pmeta').forEach(m => {
+      let fs = 11;
+      m.style.fontSize = unit(fs * PT);
+      const wrapped = () => m.children.length > 1 && m.children[1].offsetTop > m.children[0].offsetTop + 8;
+      while (wrapped() && fs > 6) { fs -= 0.5; m.style.fontSize = unit(fs * PT); }
     });
-  };
-  // 1ページが長すぎて下が切れないよう、行の高さを縮めて収める
-  let h=24;
-  layout(h);
-  for(let k=0;k<6&&h>14&&pageH()>MAX_H;k++){
-    h=Math.max(14,h-Math.max(1,(pageH()-MAX_H)/MMQ/7));
+
+    const over = b => b.scrollHeight > b.clientHeight + 1;
+    const pageH = () => Math.max(0, ...[...pa.querySelectorAll('.ppage')].map(p => {
+      const r = p.getBoundingClientRect();
+      return r.width ? r.height / (r.width / 100) : 0;
+    }));
+    const layout = h => {                       // h は行の高さ（mm換算）
+      pa.querySelectorAll('.cellbox').forEach(b => { b.style.height = unit(h * MMQ); b.style.overflow = 'hidden'; });
+      pa.querySelectorAll('.cellbox.fit').forEach(box => {
+        let fs = 10.5;
+        box.style.fontSize = unit(fs * PT);
+        while (over(box) && fs > 6) { fs -= 0.5; box.style.fontSize = unit(fs * PT); }
+        if (over(box)) { box.style.height = 'auto'; box.style.overflow = 'visible'; }   // 6ptでも入らない場合は行を広げる
+      });
+    };
+
+    // 1ページが長すぎて下が切れないよう、行の高さを縮めて収める
+    let h = 24;
     layout(h);
+    for (let k = 0; k < 6 && h > 14 && pageH() > MAX_PAGE_H; k++) {
+      h = Math.max(14, h - Math.max(1, (pageH() - MAX_PAGE_H) / MMQ / ROWS_PER_PAGE));
+      layout(h);
+    }
+  } finally {
+    pa.classList.remove('measuring');
+    if (prevStyle === null) pa.removeAttribute('style'); else pa.setAttribute('style', prevStyle);
   }
-  if(prev===null)pa.removeAttribute('style');else pa.setAttribute('style',prev);
 }
-window.addEventListener('beforeprint',buildPrint);
 
-const dlg=$('#printDlg');
-$('#printBtn').addEventListener('click',()=>{
-  const r=defaultRange();
-  if(!r){alert('まだ記録がありません。');return;}
-  $('#pFrom').value=r.from;$('#pTo').value=r.to;
-  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
-});
-$('#pCancel').addEventListener('click',()=>dlg.close());
-$('#pGo').addEventListener('click',()=>{
-  dlg.close();
-  buildPrint();
-  setTimeout(()=>window.print(),150);
-});
+/* ---------- 印刷の実行・プレビュー ---------- */
+function printNow() {
+  buildSheet();
+  window.print();
+}
+function showPreview() {
+  buildSheet();
+  document.body.classList.add('previewing');
+  window.scrollTo(0, 0);
+}
+function hidePreview() {
+  document.body.classList.remove('previewing');
+  Store.printRange = null;
+}
 
-const helpDlg=$('#helpDlg');
-$('#helpBtn').addEventListener('click',()=>{
-  if(helpDlg.showModal)helpDlg.showModal();else helpDlg.setAttribute('open','');
-  helpDlg.scrollTop=0;
-});
-$('#helpClose').addEventListener('click',()=>helpDlg.close());
+// ブラウザのメニュー（Ctrl+Pなど）から印刷した場合にも、最新の内容でシートを作る
+window.addEventListener('beforeprint', buildSheet);
 
+const printDlg = $('#printDlg');
+$('#printBtn').addEventListener('click', () => {
+  const r = defaultRange();
+  if (!r) { alert('まだ記録がありません。'); return; }
+  $('#pFrom').value = r.from; $('#pTo').value = r.to;
+  openDialog(printDlg);
+});
+$('#pCancel').addEventListener('click', () => closeDialog(printDlg));
+$('#pGo').addEventListener('click', () => {
+  Store.printRange = readRangeInputs();
+  closeDialog(printDlg);
+  printNow();
+});
+$('#pPreview').addEventListener('click', () => {
+  Store.printRange = readRangeInputs();
+  closeDialog(printDlg);
+  showPreview();
+});
+$('#pvPrint').addEventListener('click', printNow);
+$('#pvBack').addEventListener('click', hidePreview);
+
+/* ---------- 使い方 ---------- */
+const helpDlg = $('#helpDlg');
+$('#helpBtn').addEventListener('click', () => { openDialog(helpDlg); helpDlg.scrollTop = 0; });
+$('#helpClose').addEventListener('click', () => closeDialog(helpDlg));
+
+/* ===================================================================== */
 render();
 })();
 </script>
