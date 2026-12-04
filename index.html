@@ -188,6 +188,12 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
   </div>
   <p class="sub">記録はこの端末のブラウザの中に保存されます（「カレンダーに追加」を押した時以外は、外部に送信されません）。活動欄は ▼ かダブルタップで、よく使う遊びを選べます。</p>
   <div id="warn"></div>
+  <div id="inapp" class="warn" hidden>
+    <b>このアプリ内ブラウザでは、印刷・PDF保存ができません。</b><br>
+    LINE・メール・SNSなどのアプリの中で開いているためです。<span id="inappHow">右下（または右上）のメニューから「Safariで開く」を選んで、開き直してください。</span><br>
+    <button type="button" class="linkbtn" id="copyUrl">このページのURLをコピー</button>
+    <span style="color:var(--sub);font-size:13px">（コピーしたURLを、Safariに貼り付けて開きます）</span>
+  </div>
 
   <section class="profile">
     <div>
@@ -290,7 +296,7 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
 
 <div id="pvbar">
   <button type="button" class="btn ghost" id="pvBack">← 戻る</button>
-  <span class="pvtitle">印刷プレビュー<br>この内容が印刷されます</span>
+  <span class="pvtitle" id="pvTitle">印刷プレビュー<br>この内容が印刷されます</span>
   <button type="button" class="btn" id="pvPrint">🖨 印刷</button>
 </div>
 <div id="printArea"></div>
@@ -700,7 +706,34 @@ function fitSheet() {
 }
 
 /* ---------- 印刷の実行・プレビュー ---------- */
+/* LINE・メール・SNSなどのアプリ内ブラウザ（WebView）は、window.print() を実行しない。
+   該当する場合は、印刷を試さずプレビューと案内を出す。
+   ホーム画面に追加したアプリ（standalone）は対象外。 */
+const IN_APP = (() => {
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (navigator.standalone) return false;
+  return /Line\/|FBAN|FBAV|Instagram|MicroMessenger|Twitter|KAKAOTALK|; wv\)/.test(ua)
+    || (ios && !/Safari\//.test(ua));
+})();
+if (IN_APP) {
+  $('#inapp').hidden = false;
+  $('#pvTitle').innerHTML = '印刷プレビュー<br>このブラウザでは印刷できません';
+}
+$('#copyUrl').addEventListener('click', () => {
+  const url = location.href.split('#')[0];
+  const fallback = () => prompt('このURLをコピーして、Safariに貼り付けてください', url);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => alert('URLをコピーしました。Safariを開いて、貼り付けてください。'), fallback);
+  } else fallback();
+});
+
 function printNow() {
+  if (IN_APP) {                       // 印刷できないブラウザ：プレビューを出して、案内する
+    if (!document.body.classList.contains('previewing')) showPreview();
+    alert('このアプリ内ブラウザでは印刷できません。\nSafariで開き直すと、印刷・PDF保存ができます。\n「戻る」を押すと、画面の上にURLをコピーするボタンがあります。');
+    return;
+  }
   buildSheet();
   window.print();
 }
