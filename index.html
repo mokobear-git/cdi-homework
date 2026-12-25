@@ -261,7 +261,7 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
   <h3>3. 記録を書く</h3>
   <ul>
     <li><b>特別な時間をした日</b>は、「特別な時間をした」のボタンを押して、緑にします。しなかった日は、押さずにそのままにします。</li>
-    <li><b>活動内容</b>は、3つまで書けます。文字を入力するか、右の「▼」を押して、前に使った遊びから選びます。欄をダブルタップしても、選べます。<b>候補から遊びを選ぶと、「特別な時間をした」が自動で緑になります。</b></li>
+    <li><b>活動内容</b>は、3つまで書けます。文字を入力するか、右の「▼」を押して、前に使った遊びから選びます。欄をダブルタップしても、選べます。<b>活動を書く（選ぶ）と、「特別な時間をした」が自動で緑になります。</b></li>
     <li>新しく書いた遊びは、次から候補の一番上に出ます。候補の「×」で消せます。</li>
     <li><b>特別な時間での問題や疑問</b>は、困ったことや聞きたいことを書きます。</li>
   </ul>
@@ -524,7 +524,11 @@ list.addEventListener('input', e => {
   const r = Store.row(card.dataset.id); if (!r) return;
   if (e.target.classList.contains('note')) { r.note = e.target.value; Store.save(); }
   else if (e.target.classList.contains('act')) {
-    r.acts[+e.target.closest('.combo').dataset.i] = e.target.value; Store.save();
+    r.acts[+e.target.closest('.combo').dataset.i] = e.target.value;
+    if (e.target.value.trim() && !r.done) {          // 活動を書いたら「特別な時間をした」にする
+      r.done = true; card.querySelector('.done').checked = true;
+    }
+    Store.save();
   }
 });
 
