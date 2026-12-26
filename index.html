@@ -726,6 +726,10 @@ if (IN_APP) {
   $('#inapp').hidden = false;
   $('#pvTitle').innerHTML = '印刷プレビュー<br>このブラウザでは印刷できません';
 }
+/* iPhone・iPad：window.print() で印刷画面が出ないことがあるため、先にプレビューを出して共有ボタンからの方法を示す */
+const IOS_WEB = !IN_APP && !navigator.standalone
+  && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+if (IOS_WEB) $('#pvTitle').innerHTML = '印刷画面が出ないときは<br>共有ボタン（□に↑）→「プリント」';
 $('#copyUrl').addEventListener('click', () => {
   const url = location.href.split('#')[0];
   const fallback = () => prompt('このURLをコピーして、Safariに貼り付けてください', url);
@@ -740,7 +744,8 @@ function printNow() {
     alert('このアプリ内ブラウザでは印刷できません。\nSafariで開き直すと、印刷・PDF保存ができます。\n「戻る」を押すと、画面の上にURLをコピーするボタンがあります。');
     return;
   }
-  buildSheet();
+  if (IOS_WEB && !document.body.classList.contains('previewing')) showPreview();
+  else buildSheet();
   window.print();
 }
 function showPreview() {
