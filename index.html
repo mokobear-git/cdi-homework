@@ -38,6 +38,8 @@ textarea.text{resize:vertical;min-height:58px;padding:8px 10px}
 .btn:active{transform:translateY(1px)}
 .helpbtn{border:2px solid var(--accent);background:#fff;color:var(--accent);font-weight:700;font-size:15px;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .helpbtn:hover{background:var(--accent-soft)}
+.resetrow{text-align:right;margin:18px 0 4px}
+.resetbtn{border:1px solid #b4534a;background:#fff;color:#a0443a;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer}
 .linkbtn{border:none;background:none;color:var(--accent);text-decoration:underline;font-size:15px;padding:8px 0;cursor:pointer}
 
 /* =====================================================================
@@ -215,6 +217,7 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
   </section>
 
   <div id="list"></div>
+  <div class="resetrow"><button type="button" class="resetbtn" id="resetBtn">すべてリセット</button></div>
 </div>
 
 <div class="bar"><div class="in">
@@ -282,6 +285,9 @@ dialog .acts{display:flex;gap:10px;margin-top:16px}
 
   <h3>6. 日の欄を消す</h3>
   <p>「問題や疑問」の見出しの右にある「この日を削除」を押します。</p>
+  <ul>
+    <li>画面の一番下の「すべてリセット」を押すと、このシートの入力を全部消して、最初の状態に戻します。元に戻せません。</li>
+  </ul>
 
   <h3>7. 記録の保存について</h3>
   <ul>
@@ -783,6 +789,13 @@ $('#pvPrint').addEventListener('click', printNow);
 $('#pvBack').addEventListener('click', hidePreview);
 
 /* ---------- 使い方 ---------- */
+/* すべてリセット：このシートの保存内容を消して、最初の状態で開き直す */
+$('#resetBtn').addEventListener('click', () => {
+  if (!confirm('このシートの入力をすべて消して、最初の状態に戻します。\n（記録、こどもの名前、遊びの候補）\n元に戻せません。残したい記録は、先に「印刷・PDF」で保存してください。\n\nリセットしますか？')) return;
+  try { localStorage.removeItem(KEY); } catch (e) { /* 保存できない端末では、開き直すだけで消える */ }
+  location.reload();
+});
+
 const helpDlg = $('#helpDlg');
 $('#helpBtn').addEventListener('click', () => { openDialog(helpDlg); helpDlg.scrollTop = 0; });
 $('#helpClose').addEventListener('click', () => closeDialog(helpDlg));
